@@ -62,8 +62,15 @@ from collections import Counter
 PAIRS = {"(": "()", "[": "[]", "{": "{}"}
 CLOSERS = {")", "]", "}"}
 CONSTANTS = {"True", "False", "None"}
-SKIP = {tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
-        tokenize.DEDENT, tokenize.ENCODING, tokenize.ENDMARKER}
+SKIP = {
+    tokenize.COMMENT,
+    tokenize.NL,
+    tokenize.NEWLINE,
+    tokenize.INDENT,
+    tokenize.DEDENT,
+    tokenize.ENCODING,
+    tokenize.ENDMARKER,
+}
 FSTART = getattr(tokenize, "FSTRING_START", None)
 FEND = getattr(tokenize, "FSTRING_END", None)
 

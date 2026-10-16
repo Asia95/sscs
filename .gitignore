@@ -1,2 +1,12 @@
 __pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
 .venv/
+.idea/
+secrets/
+credentials.json
+.env
+.env.*
+!.env.example
+checkpoint.json

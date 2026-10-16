@@ -1,0 +1,322 @@
+E501 Line too long (129 > 88)
+ --> halstead_metrics.py:5:89
+  |
+3 | What gets counted as an operator
+4 |
+5 | Keywords: def, return, if, else, for, in, while, with, as, try, except, raise, import, from, not, and, or, is, lambda, and so on.
+  |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+6 | Arithmetic and comparison symbols: + - * / % ** == != < > <= >=
+7 | Assignment: = and augmented forms like +=. This includes = in keyword arguments, such as timeout=10.
+  |
+
+E501 Line too long (100 > 88)
+ --> halstead_metrics.py:7:89
+  |
+5 | Keywords: def, return, if, else, for, in, while, with, as, try, except, raise, import, from, not, and, or, is, lambda, and so on.
+6 | Arithmetic and comparison symbols: + - * / % ** == != < > <= >=
+7 | Assignment: = and augmented forms like +=. This includes = in keyword arguments, such as timeout=10.
+  |                                                                                         ^^^^^^^^^^^^
+8 | Punctuation: . (attribute access), , (separator), : (after def, if, dict keys, and so on), ->, @
+9 | Brackets: each pair counts as one operator: () for calls and grouping, [] for subscripts and lists, {} for dicts and sets. Only the ope…
+  |
+
+E501 Line too long (96 > 88)
+ --> halstead_metrics.py:8:89
+  |
+6 | Arithmetic and comparison symbols: + - * / % ** == != < > <= >=
+7 | Assignment: = and augmented forms like +=. This includes = in keyword arguments, such as timeout=10.
+8 | Punctuation: . (attribute access), , (separator), : (after def, if, dict keys, and so on), ->, @
+  |                                                                                         ^^^^^^^^
+9 | Brackets: each pair counts as one operator: () for calls and grouping, [] for subscripts and lists, {} for dicts and sets. Only the ope…
+  |
+
+E501 Line too long (187 > 88)
+  --> halstead_metrics.py:9:89
+   |
+ 7 | …rguments, such as timeout=10.
+ 8 | …t keys, and so on), ->, @
+ 9 | …[] for subscripts and lists, {} for dicts and sets. Only the opening bracket is tallied; the closing one is ignored.
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | …
+11 | …
+   |
+
+E501 Line too long (168 > 88)
+  --> halstead_metrics.py:13:89
+   |
+11 | …
+12 | …
+13 | …tribute names and built-ins. For example, requests, get, log_index, print and ValueError are all operands.
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 | …
+15 | …f"{REKOR_URL}/log" counts as a single operand. A string that continues over several lines with \ is still one operand.
+   |
+
+E501 Line too long (180 > 88)
+  --> halstead_metrics.py:15:89
+   |
+13 | …e names and built-ins. For example, requests, get, log_index, print and ValueError are all operands.
+14 | …
+15 | …OR_URL}/log" counts as a single operand. A string that continues over several lines with \ is still one operand.
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 | …rds.
+   |
+
+W605 [*] Invalid escape sequence: `\ `
+  --> halstead_metrics.py:15:158
+   |
+13 | …or example, requests, get, log_index, print and ValueError are all operands.
+14 | …
+15 | … single operand. A string that continues over several lines with \ is still one operand.
+   |                                                                   ^^
+16 | …
+   |
+help: Use a raw string literal
+  |
+  - """Compute Halstead metrics for a Python file.
+1 + r"""Compute Halstead metrics for a Python file.
+2 |
+  |
+
+E501 Line too long (159 > 88)
+  --> halstead_metrics.py:26:89
+   |
+24 | …
+25 | …
+26 | …y the same. Every log_index in the file is one unique operand, no matter which function it appears in.
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+27 | …nt strings are different operands.
+28 | …tion.
+   |
+
+E501 Line too long (91 > 88)
+  --> halstead_metrics.py:27:89
+   |
+26 | Two tokens are the same item only if their text is exactly the same. Every log_index in the file is one unique operand, no matter whic…
+27 | Identical string literals are one unique operand. Different strings are different operands.
+   |                                                                                         ^^^
+28 | Uniqueness is counted across the whole file, not per function.
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> halstead_metrics.py:56:1
+   |
+54 |   """
+55 |
+56 | / import sys
+57 | | import math
+58 | | import keyword
+59 | | import tokenize
+60 | | from collections import Counter
+   | |_______________________________^
+61 |
+62 |   PAIRS = {"(": "()", "[": "[]", "{": "{}"}
+   |
+help: Organize imports
+   |
+55 |
+56 + import keyword
+57 + import math
+58 | import sys
+   - import math
+   - import keyword
+59 | import tokenize
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> main.py:1:1
+  |
+1 | / import argparse
+2 | | from util import extract_public_key, verify_artifact_signature
+3 | | from merkle_proof import DefaultHasher, verify_consistency, verify_inclusion, compute_leaf_hash
+4 | | import requests
+5 | | import base64
+6 | | import os
+7 | | import json
+  | |___________^
+8 |
+9 |   REKOR_URL = "https://rekor.sigstore.dev/api/v1"
+  |
+help: Organize imports
+   |
+1  | import argparse
+   - from util import extract_public_key, verify_artifact_signature
+   - from merkle_proof import DefaultHasher, verify_consistency, verify_inclusion, compute_leaf_hash
+   - import requests
+2  | import base64
+3  + import json
+4  | import os
+   - import json
+5  |
+6  + import requests
+7  +
+8  + from merkle_proof import (
+9  +     DefaultHasher,
+10 +     compute_leaf_hash,
+11 +     verify_consistency,
+12 +     verify_inclusion,
+13 + )
+14 + from util import extract_public_key, verify_artifact_signature
+15 +
+16 | REKOR_URL = "https://rekor.sigstore.dev/api/v1"
+   |
+
+E501 Line too long (95 > 88)
+ --> main.py:3:89
+  |
+1 | import argparse
+2 | from util import extract_public_key, verify_artifact_signature
+3 | from merkle_proof import DefaultHasher, verify_consistency, verify_inclusion, compute_leaf_hash
+  |                                                                                         ^^^^^^^
+4 | import requests
+5 | import base64
+  |
+
+W293 [*] Blank line contains whitespace
+  --> main.py:47:1
+   |
+45 |     # get_verification_proof(log_index)
+46 |     # verify_inclusion(DefaultHasher, index, tree_size, leaf_hash, hashes, root_hash)
+47 |     
+   | ^^^^
+48 |     # verify that log index and artifact filepath values are sane
+49 |     validate_log_index(log_index)
+   |
+help: Remove whitespace from blank line
+   |
+46 |     # verify_inclusion(DefaultHasher, index, tree_size, leaf_hash, hashes, root_hash)
+   -     
+47 +
+48 |     # verify that log index and artifact filepath values are sane
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> merkle_proof.py:1:1
+  |
+1 | / import hashlib
+2 | | import binascii
+3 | | import base64
+  | |_____________^
+4 |
+5 |   # domain separation prefixes according to the RFC
+  |
+help: Organize imports
+  |
+1 + import base64
+2 + import binascii
+3 | import hashlib
+  - import binascii
+  - import base64
+4 |
+  |
+
+E741 Ambiguous variable name: `l`
+  --> merkle_proof.py:25:29
+   |
+23 |         return h.digest()
+24 |
+25 |     def hash_children(self, l, r):
+   |                             ^
+26 |         h = self.new()
+27 |         b = bytes([RFC6962_NODE_HASH_PREFIX]) + l + r
+   |
+
+E501 Line too long (106 > 88)
+  --> merkle_proof.py:54:89
+   |
+52 |     if size1 == 0:
+53 |         if bytearray_proof:
+54 |             raise ValueError(f"expected empty bytearray_proof, but got {len(bytearray_proof)} components")
+   |                                                                                         ^^^^^^^^^^^^^^^^^^
+55 |         return
+56 |     if not bytearray_proof:
+   |
+
+E501 Line too long (109 > 88)
+  --> merkle_proof.py:69:89
+   |
+68 |     if len(bytearray_proof) != start + inner + border:
+69 |         raise ValueError(f"wrong bytearray_proof size {len(bytearray_proof)}, want {start + inner + border}")
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^
+70 |
+71 |     bytearray_proof = bytearray_proof[start:]
+   |
+
+E501 Line too long (112 > 88)
+   --> merkle_proof.py:119:89
+    |
+118 |     def __str__(self):
+119 |         return f"calculated root:\n{self.calculated_root}\n does not match expected root:\n{self.expected_root}"
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+120 |
+121 | def root_from_inclusion_proof(hasher, index, size, leaf_hash, proof):
+    |
+
+E501 Line too long (97 > 88)
+   --> merkle_proof.py:126:89
+    |
+125 |     if len(leaf_hash) != hasher.size():
+126 |         raise ValueError(f"leaf_hash has unexpected size {len(leaf_hash)}, want {hasher.size()}")
+    |                                                                                         ^^^^^^^^^
+127 |
+128 |     inner, border = decomp_incl_proof(index, size)
+    |
+
+E501 Line too long (95 > 88)
+   --> merkle_proof.py:144:89
+    |
+142 |     bytearray_root = bytes.fromhex(root)
+143 |     bytearray_leaf = bytes.fromhex(leaf_hash)
+144 |     calc_root = root_from_inclusion_proof(hasher, index, size, bytearray_leaf, bytearray_proof)
+    |                                                                                         ^^^^^^^
+145 |     verify_match(calc_root, bytearray_root)
+146 |     if debug:
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> util.py:1:1
+  |
+1 | / from cryptography import x509
+2 | | from cryptography.hazmat.backends import default_backend
+3 | | from cryptography.hazmat.primitives import serialization
+4 | |
+5 | | from cryptography.hazmat.primitives import hashes
+6 | | from cryptography.hazmat.primitives.asymmetric import ec
+7 | | from cryptography.hazmat.primitives.serialization import load_pem_public_key
+8 | | from cryptography.exceptions import InvalidSignature
+  | |____________________________________________________^
+help: Organize imports
+  |
+1 | from cryptography import x509
+2 + from cryptography.exceptions import InvalidSignature
+3 | from cryptography.hazmat.backends import default_backend
+  - from cryptography.hazmat.primitives import serialization
+  -
+  - from cryptography.hazmat.primitives import hashes
+4 + from cryptography.hazmat.primitives import hashes, serialization
+5 | from cryptography.hazmat.primitives.asymmetric import ec
+6 | from cryptography.hazmat.primitives.serialization import load_pem_public_key
+  - from cryptography.exceptions import InvalidSignature
+7 |
+  |
+
+F841 [*] Local variable `e` is assigned to but never used
+  --> util.py:57:32
+   |
+55 |             ec.ECDSA(hashes.SHA256())
+56 |         )
+57 |     except InvalidSignature as e:
+   |                                ^
+58 |         print("Signature is invalid")
+59 |     except Exception as e:
+   |
+help: Remove assignment to unused variable `e`
+   |
+56 |         )
+   -     except InvalidSignature as e:
+57 +     except InvalidSignature:
+58 |         print("Signature is invalid")
+   |
+
+Found 22 errors.
+[*] 7 fixable with `--fix`.
