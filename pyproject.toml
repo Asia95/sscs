@@ -17,6 +17,7 @@ ruff = "^0.17.1"
 mypy = "^2.4.0"
 types-requests = "^2.33.0.20261006"
 bandit = {extras = ["toml"], version = "^1.9.4"}
+pre-commit = "^4.7.0"
 
 [build-system]
 requires = ["poetry-core"]
