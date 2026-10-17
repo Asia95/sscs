@@ -4,7 +4,7 @@ repos:
       - id: trufflehog
         name: TruffleHog secret scan
         description: Scan changes for secrets
-        entry: bash -c 'MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/workdir" trufflesecurity/trufflehog:latest git file:///workdir --since-commit HEAD --branch HEAD --results=verified,unknown --fail'
+        entry: bash -c 'MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/workdir" trufflesecurity/trufflehog:latest git file:///workdir --since-commit HEAD --branch HEAD --no-verification --fail'
         language: system
         pass_filenames: false
         always_run: true
