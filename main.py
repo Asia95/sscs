@@ -1,16 +1,25 @@
 import argparse
-from util import extract_public_key, verify_artifact_signature
-from merkle_proof import DefaultHasher, verify_consistency, verify_inclusion, compute_leaf_hash
-import requests
 import base64
-import os
 import json
+import os
+
+import requests
+
+from merkle_proof import (
+    DefaultHasher,
+    compute_leaf_hash,
+    verify_consistency,
+    verify_inclusion,
+)
+from util import extract_public_key, verify_artifact_signature
 
 REKOR_URL = "https://rekor.sigstore.dev/api/v1"
+
 
 def validate_log_index(log_index):
     if not isinstance(log_index, int) or log_index < 0:
         raise ValueError("log_index must be a positive number")
+
 
 def get_log_entry(log_index, debug=False):
     validate_log_index(log_index)
@@ -23,11 +32,8 @@ def get_log_entry(log_index, debug=False):
     uuid, entry = next(iter(response.json().items()))
     return entry
 
-def get_verification_proof(log_index, debug=False):
-    # verify that log index value is sane
-    validate_log_index(log_index)
 
-    entry = get_log_entry(log_index, debug)
+def get_verification_proof(entry):
     proof = entry["verification"]["inclusionProof"]
 
     result = {
@@ -39,12 +45,13 @@ def get_verification_proof(log_index, debug=False):
     }
     return result
 
+
 def inclusion(log_index, artifact_filepath, debug=False):
     # extract_public_key(certificate)
     # verify_artifact_signature(signature, public_key, artifact_filepath)
     # get_verification_proof(log_index)
     # verify_inclusion(DefaultHasher, index, tree_size, leaf_hash, hashes, root_hash)
-    
+
     # verify that log index and artifact filepath values are sane
     validate_log_index(log_index)
     if not artifact_filepath or not os.path.isfile(artifact_filepath):
@@ -62,7 +69,7 @@ def inclusion(log_index, artifact_filepath, debug=False):
     verify_artifact_signature(signature, public_key, artifact_filepath)
 
     # verify the entry is included in the Merkle tree
-    proof = get_verification_proof(log_index, debug)
+    proof = get_verification_proof(entry)
     verify_inclusion(
         DefaultHasher,
         proof["index"],
@@ -72,6 +79,7 @@ def inclusion(log_index, artifact_filepath, debug=False):
         proof["root_hash"],
     )
     print("Offline verification successful")
+
 
 def get_latest_checkpoint(debug=False):
     # Fetch the latest checkpoint from rekor
@@ -85,6 +93,7 @@ def get_latest_checkpoint(debug=False):
             json.dump(checkpoint, f, indent=4)
 
     return checkpoint
+
 
 def consistency(prev_checkpoint, debug=False):
     # verify that prev checkpoint is not empty
@@ -126,31 +135,51 @@ def consistency(prev_checkpoint, debug=False):
     )
     print("Consistency verification successful")
 
+
 def main():
     debug = False
     parser = argparse.ArgumentParser(description="Rekor Verifier")
-    parser.add_argument('-d', '--debug', help='Debug mode',
-                        required=False, action='store_true') # Default false
-    parser.add_argument('-c', '--checkpoint', help='Obtain latest checkpoint\
-                        from Rekor Server public instance',
-                        required=False, action='store_true')
-    parser.add_argument('--inclusion', help='Verify inclusion of an\
+    parser.add_argument(
+        "-d", "--debug", help="Debug mode", required=False, action="store_true"
+    )  # Default false
+    parser.add_argument(
+        "-c",
+        "--checkpoint",
+        help="Obtain latest checkpoint\
+                        from Rekor Server public instance",
+        required=False,
+        action="store_true",
+    )
+    parser.add_argument(
+        "--inclusion",
+        help="Verify inclusion of an\
                         entry in the Rekor Transparency Log using log index\
                         and artifact filename.\
-                        Usage: --inclusion 126574567',
-                        required=False, type=int)
-    parser.add_argument('--artifact', help='Artifact filepath for verifying\
-                        signature',
-                        required=False)
-    parser.add_argument('--consistency', help='Verify consistency of a given\
-                        checkpoint with the latest checkpoint.',
-                        action='store_true')
-    parser.add_argument('--tree-id', help='Tree ID for consistency proof',
-                        required=False)
-    parser.add_argument('--tree-size', help='Tree size for consistency proof',
-                        required=False, type=int)
-    parser.add_argument('--root-hash', help='Root hash for consistency proof',
-                        required=False)
+                        Usage: --inclusion 126574567",
+        required=False,
+        type=int,
+    )
+    parser.add_argument(
+        "--artifact",
+        help="Artifact filepath for verifying\
+                        signature",
+        required=False,
+    )
+    parser.add_argument(
+        "--consistency",
+        help="Verify consistency of a given\
+                        checkpoint with the latest checkpoint.",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--tree-id", help="Tree ID for consistency proof", required=False
+    )
+    parser.add_argument(
+        "--tree-size", help="Tree size for consistency proof", required=False, type=int
+    )
+    parser.add_argument(
+        "--root-hash", help="Root hash for consistency proof", required=False
+    )
     args = parser.parse_args()
     if args.debug:
         debug = True
@@ -160,7 +189,7 @@ def main():
         # if debug is enabled, store it in a file checkpoint.json
         checkpoint = get_latest_checkpoint(debug)
         print(json.dumps(checkpoint, indent=4))
-    if args.inclusion:
+    if args.inclusion is not None:
         inclusion(args.inclusion, args.artifact, debug)
     if args.consistency:
         if not args.tree_id:
@@ -179,6 +208,7 @@ def main():
         prev_checkpoint["rootHash"] = args.root_hash
 
         consistency(prev_checkpoint, debug)
+
 
 if __name__ == "__main__":
     main()

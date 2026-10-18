@@ -1,0 +1,257 @@
+Run started:2026-10-18 19:19:28.235215+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:49:4
+48	
+49	    assert main.get_log_entry(42) == ENTRY
+50	    assert mock_get.call_args.kwargs["params"] == {"logIndex": 42}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:50:4
+49	    assert main.get_log_entry(42) == ENTRY
+50	    assert mock_get.call_args.kwargs["params"] == {"logIndex": 42}
+51	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:63:4
+62	
+63	    assert proof["leaf_hash"] == main.compute_leaf_hash(ENTRY["body"])
+64	    assert proof["index"] == 42
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:64:4
+63	    assert proof["leaf_hash"] == main.compute_leaf_hash(ENTRY["body"])
+64	    assert proof["index"] == 42
+65	    assert proof["tree_size"] == 100
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:65:4
+64	    assert proof["index"] == 42
+65	    assert proof["tree_size"] == 100
+66	    assert proof["hashes"] == ["aa", "bb"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:66:4
+65	    assert proof["tree_size"] == 100
+66	    assert proof["hashes"] == ["aa", "bb"]
+67	    assert proof["root_hash"] == "cc"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:67:4
+66	    assert proof["hashes"] == ["aa", "bb"]
+67	    assert proof["root_hash"] == "cc"
+68	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:86:4
+85	    mock_verify_sig.assert_called_once_with(b"signature", b"public key", str(artifact))
+86	    assert mock_verify_incl.call_args.args[1:] == (
+87	        42,
+88	        100,
+89	        leaf_hash,
+90	        ["aa", "bb"],
+91	        "cc",
+92	    )
+93	    assert "Offline verification successful" in capsys.readouterr().out
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:93:4
+92	    )
+93	    assert "Offline verification successful" in capsys.readouterr().out
+94	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:104:4
+103	
+104	    assert mock_verify.call_args.args[1:] == (150, 200, ["h1", "h2"], "old", "latest")
+105	    assert "Consistency verification successful" in capsys.readouterr().out
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:105:4
+104	    assert mock_verify.call_args.args[1:] == (150, 200, ["h1", "h2"], "old", "latest")
+105	    assert "Consistency verification successful" in capsys.readouterr().out
+106	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:137:4
+136	    out = capsys.readouterr().out
+137	    assert "enabled debug mode" in out
+138	    assert json.loads((tmp_path / "checkpoint.json").read_text()) == CHECKPOINT
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\main_test.py:138:4
+137	    assert "enabled debug mode" in out
+138	    assert json.loads((tmp_path / "checkpoint.json").read_text()) == CHECKPOINT
+139	    mock_inclusion.assert_called_once_with(42, "artifact.md", True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:58:4
+57	def test_hasher_uses_rfc6962_prefixes():
+58	    assert DefaultHasher.size() == 32
+59	    assert DefaultHasher.empty_root() == hashlib.sha256(b"").digest()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:59:4
+58	    assert DefaultHasher.size() == 32
+59	    assert DefaultHasher.empty_root() == hashlib.sha256(b"").digest()
+60	    assert DefaultHasher.hash_leaf(b"x") == hashlib.sha256(b"\x00x").digest()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:60:4
+59	    assert DefaultHasher.empty_root() == hashlib.sha256(b"").digest()
+60	    assert DefaultHasher.hash_leaf(b"x") == hashlib.sha256(b"\x00x").digest()
+61	    assert DefaultHasher.hash_children(b"a", b"b") == hashlib.sha256(b"\x01ab").digest()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:61:4
+60	    assert DefaultHasher.hash_leaf(b"x") == hashlib.sha256(b"\x00x").digest()
+61	    assert DefaultHasher.hash_children(b"a", b"b") == hashlib.sha256(b"\x01ab").digest()
+62	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:66:4
+65	    hasher = Hasher(hashlib.sha512)
+66	    assert hasher.size() == 64
+67	    assert hasher.hash_leaf(b"x") == hashlib.sha512(b"\x00x").digest()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:67:4
+66	    assert hasher.size() == 64
+67	    assert hasher.hash_leaf(b"x") == hashlib.sha512(b"\x00x").digest()
+68	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\merkle_proof_test.py:73:4
+72	    expected = hashlib.sha256(b'\x00{"kind": "hashedrekord"}').hexdigest()
+73	    assert compute_leaf_hash(body) == expected
+74	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\util_test.py:55:4
+54	
+55	    assert result.startswith(b"-----BEGIN PUBLIC KEY-----")
+56	    assert result == public_pem(key)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\util_test.py:56:4
+55	    assert result.startswith(b"-----BEGIN PUBLIC KEY-----")
+56	    assert result == public_pem(key)
+57	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\tests\util_test.py:70:4
+69	
+70	    assert capsys.readouterr().out == ""
+71	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 586
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 23
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 23
+Files skipped (0):

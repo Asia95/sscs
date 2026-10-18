@@ -147,5 +147,5 @@ def report(path, verbose=False):
 
 
 if __name__ == "__main__":
-    for p in ["./main.py", "./util.py", "./test.py"]:
+    for p in ["./main.py", "./util.py"]:
         report(p, verbose="-v" in sys.argv)
