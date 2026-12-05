@@ -10,3 +10,7 @@ credentials.json
 .env.*
 !.env.example
 checkpoint.json
+dist/
+build/
+*.egg-info/
+.coverage
