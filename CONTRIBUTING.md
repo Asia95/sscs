@@ -57,7 +57,7 @@ All code must follow PEP 8. The project's tools enforce this, and their settings
 - Mypy must report no errors:
 
   ```
-  poetry run mypy main.py merkle_proof.py util.py
+  poetry run mypy .
   ```
 
 - Bandit must report no new issues:
