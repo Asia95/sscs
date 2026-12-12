@@ -1,7 +1,7 @@
 # Python Rekor Monitor Template
 
 [![CI](https://github.com/Asia95/sscs/actions/workflows/ci.yml/badge.svg)](https://github.com/Asia95/sscs/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Asia95/sscs/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Asia95/sscs)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Asia95/sscs/badge)](https://scorecard.dev/viewer/?uri=github.com/Asia95/sscs)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18034/badge)](https://www.bestpractices.dev/projects/18034)
 
 This project is a command-line tool that verifies entries in the Sigstore Rekor public transparency log.
