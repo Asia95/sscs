@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "python-rekor-monitor-juj2005"
-version = "0.1.0"
+version = "0.1.1"
 description = "Command-line tool that verifies entries in the Sigstore Rekor transparency log"
 authors = ["Asia95 <jujanaszek@gmail.com>"]
 readme = "README.md"
