@@ -1,18 +1,27 @@
-"""Compute Halstead metrics for a Python file.
+r"""Compute Halstead metrics for a Python file.
 
 What gets counted as an operator
 
-Keywords: def, return, if, else, for, in, while, with, as, try, except, raise, import, from, not, and, or, is, lambda, and so on.
+Keywords: def, return, if, else, for, in, while, with, as, try, except, raise,
+import, from, not, and, or, is, lambda, and so on.
 Arithmetic and comparison symbols: + - * / % ** == != < > <= >=
-Assignment: = and augmented forms like +=. This includes = in keyword arguments, such as timeout=10.
-Punctuation: . (attribute access), , (separator), : (after def, if, dict keys, and so on), ->, @
-Brackets: each pair counts as one operator: () for calls and grouping, [] for subscripts and lists, {} for dicts and sets. Only the opening bracket is tallied; the closing one is ignored.
+Assignment: = and augmented forms like +=. This includes = in keyword
+arguments, such as timeout=10.
+Punctuation: . (attribute access), , (separator), : (after def, if, dict
+keys, and so on), ->, @
+Brackets: each pair counts as one operator: () for calls and grouping, [] for
+subscripts and lists, {} for dicts and sets. Only the opening bracket is
+tallied; the closing one is ignored.
 
 What gets counted as an operand
 
-Names: variables, parameters, function names, module names, attribute names and built-ins. For example, requests, get, log_index, print and ValueError are all operands.
+Names: variables, parameters, function names, module names, attribute names and
+built-ins. For example, requests, get, log_index, print and ValueError are all
+operands.
 Numbers: 0, 10, 4
-Strings: each string literal is one operand. An f-string like f"{REKOR_URL}/log" counts as a single operand. A string that continues over several lines with \ is still one operand.
+Strings: each string literal is one operand. An f-string like
+f"{REKOR_URL}/log" counts as a single operand. A string that continues over
+several lines with \ is still one operand.
 Constants: True, False, None. These are treated as values, not keywords.
 
 What is ignored
@@ -23,8 +32,11 @@ Closing brackets ), ], }, because the pair is already counted
 
 How unique items are decided
 
-Two tokens are the same item only if their text is exactly the same. Every log_index in the file is one unique operand, no matter which function it appears in.
-Identical string literals are one unique operand. Different strings are different operands.
+Two tokens are the same item only if their text is exactly the same. Every
+log_index in the file is one unique operand, no matter which function it
+appears in.
+Identical string literals are one unique operand. Different strings are
+different operands.
 Uniqueness is counted across the whole file, not per function.
 
 How totals are counted
@@ -53,9 +65,9 @@ T = EFF / 18 seconds
 BUG = VOL / 3000
 """
 
-import sys
-import math
 import keyword
+import math
+import sys
 import tokenize
 from collections import Counter
 
